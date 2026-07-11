@@ -1,0 +1,489 @@
+/* ======================================================
+   Cooksy Design System
+   Palette: "Pantry" — deep basil green + saffron accent
+   Type: Fraunces (display) + Inter (body/UI)
+   ====================================================== */
+
+:root,
+[data-bs-theme="light"] {
+  --cooksy-bg: #faf7ef;
+  --cooksy-surface: #ffffff;
+  --cooksy-surface-2: #f2ede0;
+  --cooksy-text: #262620;
+  --cooksy-text-muted: #6f6b5c;
+  --cooksy-border: #e6e0cf;
+
+  --cooksy-primary: #2f5233;
+  --cooksy-primary-hover: #244027;
+  --cooksy-primary-contrast: #ffffff;
+
+  --cooksy-accent: #e2a03a;
+  --cooksy-accent-hover: #c88a2c;
+  --cooksy-accent-contrast: #26261a;
+
+  --cooksy-success: #3f7d4c;
+  --cooksy-danger: #b6462f;
+
+  --cooksy-shadow: 0 6px 16px rgba(38, 38, 32, 0.08);
+  --cooksy-shadow-hover: 0 14px 28px rgba(38, 38, 32, 0.14);
+}
+
+[data-bs-theme="dark"] {
+  --cooksy-bg: #171b16;
+  --cooksy-surface: #20251e;
+  --cooksy-surface-2: #262b24;
+  --cooksy-text: #eeece2;
+  --cooksy-text-muted: #a9a693;
+  --cooksy-border: #333a30;
+
+  --cooksy-primary: #7fb685;
+  --cooksy-primary-hover: #97c89c;
+  --cooksy-primary-contrast: #14180f;
+
+  --cooksy-accent: #f0b454;
+  --cooksy-accent-hover: #f5c576;
+  --cooksy-accent-contrast: #241a06;
+
+  --cooksy-success: #7fb685;
+  --cooksy-danger: #e08a72;
+
+  --cooksy-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --cooksy-shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Base ---------- */
+
+html, body {
+  background-color: var(--cooksy-bg);
+  color: var(--cooksy-text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, .display-font {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.text-muted {
+  color: var(--cooksy-text-muted) !important;
+}
+
+html, body, .navbar, .card, .btn, .form-control {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+a {
+  color: var(--cooksy-primary);
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+  background-color: var(--cooksy-surface);
+  border-bottom: 1px solid var(--cooksy-border) !important;
+}
+
+.navbar-brand {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--cooksy-primary) !important;
+}
+
+.nav-link {
+  color: var(--cooksy-text) !important;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: var(--cooksy-primary) !important;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-primary {
+  background-color: var(--cooksy-primary);
+  border-color: var(--cooksy-primary);
+  color: var(--cooksy-primary-contrast);
+  font-weight: 600;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--cooksy-primary-hover);
+  border-color: var(--cooksy-primary-hover);
+  color: var(--cooksy-primary-contrast);
+}
+
+.btn-outline-success {
+  color: var(--cooksy-success);
+  border-color: var(--cooksy-success);
+  font-weight: 600;
+}
+
+.btn-outline-success:hover {
+  background-color: var(--cooksy-success);
+  border-color: var(--cooksy-success);
+}
+
+.btn-outline-danger {
+  font-weight: 600;
+}
+
+/* Pill-shaped search bar */
+.form-control-lg {
+  border-radius: 30px 0 0 30px;
+  padding-left: 25px;
+  border-color: var(--cooksy-border);
+}
+
+.search-btn {
+  border-radius: 0 30px 30px 0;
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background-color: var(--cooksy-surface);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--cooksy-border);
+  box-shadow: var(--cooksy-shadow);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cooksy-shadow-hover);
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* ---------- Alerts ---------- */
+
+.alert {
+  border-radius: 14px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero-section {
+  background-image:
+    linear-gradient(rgba(20, 24, 15, 0.55), rgba(20, 24, 15, 0.55)),
+    url("https://plus.unsplash.com/premium_photo-1673108852141-e8c3c22a4a22?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  padding: 5rem 2rem;
+  margin-top: 1.5rem;
+  box-shadow: var(--cooksy-shadow);
+}
+
+.hero-text {
+  color: #ffffff !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Dashboard stat cards ---------- */
+
+.stat-card {
+  position: relative;
+  background-color: var(--cooksy-surface);
+  border: 1px solid var(--cooksy-border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--cooksy-shadow);
+}
+
+.stat-card .stat-number {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: var(--cooksy-primary);
+  line-height: 1;
+}
+
+.stat-card .stat-label {
+  color: var(--cooksy-text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Ingredient input panel ---------- */
+
+.ingredient-panel {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-radius: 20px;
+  padding: 0.6rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+[data-bs-theme="dark"] .ingredient-panel {
+  background-color: rgba(32, 37, 30, 0.96);
+}
+
+.chip-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.chip-tray:empty {
+  margin-bottom: 0;
+}
+
+.ingredient-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--cooksy-primary);
+  color: var(--cooksy-primary-contrast);
+  border-radius: 999px;
+  padding: 0.3rem 0.4rem 0.3rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ingredient-chip-remove {
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  color: inherit;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  line-height: 1;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.ingredient-chip-remove:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.ingredient-panel .form-control {
+  box-shadow: none;
+}
+
+.ingredient-panel .input-group-text {
+  font-size: 1.2rem;
+}
+
+/* ---------- Pantry chips (quick ingredient shortcuts) ---------- */
+
+.pantry-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--cooksy-surface-2);
+  border: 1px solid var(--cooksy-border);
+  color: var(--cooksy-text);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pantry-chip:hover {
+  background-color: var(--cooksy-primary);
+  border-color: var(--cooksy-primary);
+  color: var(--cooksy-primary-contrast);
+}
+
+/* ---------- Match ticket badge (signature element) ---------- */
+/* Styled like a hand-written pantry tag pinned to the recipe card */
+
+.match-ticket {
+  position: absolute;
+  top: 12px;
+  left: -6px;
+  background-color: var(--cooksy-accent);
+  color: var(--cooksy-accent-contrast);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.9rem;
+  border-radius: 0 6px 6px 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+
+.match-ticket::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  border-width: 6px 0 0 6px;
+  border-style: solid;
+  border-color: transparent transparent transparent rgba(0, 0, 0, 0.25);
+}
+
+.card-media {
+  position: relative;
+}
+
+.missing-note {
+  font-size: 0.82rem;
+  color: var(--cooksy-text-muted);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--cooksy-border);
+  margin-top: 4rem;
+  padding: 2rem 0;
+  color: var(--cooksy-text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Search loading state ---------- */
+
+.btn-loading .btn-label {
+  visibility: hidden;
+}
+
+.btn-loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.btn-loading::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 50%;
+  left: 50%;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: cooksy-spin 0.7s linear infinite;
+}
+
+@keyframes cooksy-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Empty states ---------- */
+
+.empty-state {
+  padding: 3rem 1rem;
+  color: var(--cooksy-text-muted);
+}
+
+/* ---------- Ingredient / instruction lists on recipe page ---------- */
+
+.list-group-item {
+  background-color: var(--cooksy-surface);
+  color: var(--cooksy-text);
+  border-color: var(--cooksy-border);
+}
+
+/* ---------- Accessibility: skip link ---------- */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  background-color: var(--cooksy-primary);
+  color: var(--cooksy-primary-contrast);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 10px 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ---------- Accessibility: text size ---------- */
+
+html.font-large body {
+  font-size: 1.125rem;
+}
+
+html.font-xl body {
+  font-size: 1.3rem;
+}
+
+html.font-large h1, html.font-xl h1 { font-size: 2.75rem; }
+html.font-large h2, html.font-xl h2 { font-size: 2.1rem; }
+html.font-large h3, html.font-xl h3 { font-size: 1.7rem; }
+
+/* ---------- Accessibility: reduce motion ---------- */
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+html.reduce-motion .card:hover {
+  transform: none !important;
+}
+
+/* ---------- Accessibility: dyslexia-friendly font ---------- */
+
+html.dyslexia-font body {
+  font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
+}
+
+html.dyslexia-font h1, html.dyslexia-font h2, html.dyslexia-font h3,
+html.dyslexia-font h4, html.dyslexia-font .display-font {
+  font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
+}
+
+/* ---------- Accessibility: underline links ---------- */
+
+html.underline-links a {
+  text-decoration: underline;
+}
+
+/* ---------- Accessibility: high contrast ---------- */
+
+html.high-contrast {
+  --cooksy-border: #000000;
+}
+
+html.high-contrast[data-bs-theme="light"] {
+  --cooksy-bg: #ffffff;
+  --cooksy-surface: #ffffff;
+  --cooksy-text: #000000;
+  --cooksy-text-muted: #000000;
+  --cooksy-primary: #14401a;
+  --cooksy-primary-hover: #0c2a10;
+}
+
+html.high-contrast[data-bs-theme="dark"] {
+  --cooksy-border: #ffffff;
+  --cooksy-bg: #000000;
+  --cooksy-surface: #000000;
+  --cooksy-text: #ffffff;
+  --cooksy-text-muted: #ffffff;
+  --cooksy-primary: #9fe8a6;
+  --cooksy-primary-contrast: #000000;
+}
+
+html.high-contrast .card,
+html.high-contrast .stat-card,
+html.high-contrast .pantry-chip,
+html.high-contrast .form-control,
+html.high-contrast .btn {
+  border-width: 2px !important;
+}
+
+html.high-contrast .card-media .match-ticket {
+  outline: 2px solid #000000;
+}

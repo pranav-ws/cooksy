@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+{% block title %} Settings {% endblock %}
+
+{% block main %}
+    <div class="mx-auto text-start" style="max-width: 640px;">
+        <div class="text-start mb-4">
+            <h2 class="mb-1">Kitchen Settings</h2>
+            <p class="text-muted mb-0">Set up Cooksy the way that's easiest for you to use.</p>
+        </div>
+
+        <!-- Appearance -->
+        <div class="card p-4 mb-4">
+            <h4 class="display-font mb-3">Appearance</h4>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold d-block">Theme</label>
+                <div class="btn-group" role="group" aria-label="Choose light or dark theme">
+                    <button type="button" class="btn btn-outline-secondary setting-choice" data-setting="theme" data-value="light">☀️ Light</button>
+                    <button type="button" class="btn btn-outline-secondary setting-choice" data-setting="theme" data-value="dark">🌙 Dark</button>
+                </div>
+            </div>
+
+            <div class="mb-0">
+                <label class="form-label fw-semibold d-block">Text Size</label>
+                <div class="btn-group" role="group" aria-label="Choose text size">
+                    <button type="button" class="btn btn-outline-secondary setting-choice" data-setting="textSize" data-value="normal">Normal</button>
+                    <button type="button" class="btn btn-outline-secondary setting-choice" data-setting="textSize" data-value="large">Large</button>
+                    <button type="button" class="btn btn-outline-secondary setting-choice" data-setting="textSize" data-value="xl">Extra Large</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accessibility -->
+        <div class="card p-4 mb-4">
+            <h4 class="display-font mb-3">Accessibility</h4>
+
+            <div class="form-check form-switch mb-3">
+                <input class="form-check-input setting-toggle" type="checkbox" role="switch" id="highContrast" data-setting="highContrast">
+                <label class="form-check-label" for="highContrast">
+                    High Contrast Mode
+                    <div class="text-muted" style="font-size: 0.85rem;">Stronger borders and text contrast throughout the site.</div>
+                </label>
+            </div>
+
+            <div class="form-check form-switch mb-3">
+                <input class="form-check-input setting-toggle" type="checkbox" role="switch" id="reduceMotion" data-setting="reduceMotion">
+                <label class="form-check-label" for="reduceMotion">
+                    Reduce Motion
+                    <div class="text-muted" style="font-size: 0.85rem;">Turns off hover animations, card movement, and transitions.</div>
+                </label>
+            </div>
+
+            <div class="form-check form-switch mb-3">
+                <input class="form-check-input setting-toggle" type="checkbox" role="switch" id="dyslexiaFont" data-setting="dyslexiaFont">
+                <label class="form-check-label" for="dyslexiaFont">
+                    Dyslexia-Friendly Font
+                    <div class="text-muted" style="font-size: 0.85rem;">Switches body text to Atkinson Hyperlegible, designed for reading clarity.</div>
+                </label>
+            </div>
+
+            <div class="form-check form-switch mb-0">
+                <input class="form-check-input setting-toggle" type="checkbox" role="switch" id="underlineLinks" data-setting="underlineLinks">
+                <label class="form-check-label" for="underlineLinks">
+                    Underline Links
+                    <div class="text-muted" style="font-size: 0.85rem;">Makes links easier to spot without relying on color alone.</div>
+                </label>
+            </div>
+        </div>
+
+        <p class="text-muted" style="font-size: 0.85rem;">
+            These preferences are saved on this device and apply across all of Cooksy automatically.
+        </p>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const settings = window.CooksySettings.load();
+
+            // Sync the theme / text-size button groups to reflect saved state
+            function syncChoiceButtons() {
+                document.querySelectorAll(".setting-choice").forEach((btn) => {
+                    const key = btn.dataset.setting;
+                    const isActive = settings[key] === btn.dataset.value;
+                    btn.classList.toggle("btn-primary", isActive);
+                    btn.classList.toggle("btn-outline-secondary", !isActive);
+                    btn.setAttribute("aria-pressed", isActive);
+                });
+            }
+
+            document.querySelectorAll(".setting-choice").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const key = btn.dataset.setting;
+                    const value = btn.dataset.value;
+                    Object.assign(settings, window.CooksySettings.update({ [key]: value }));
+                    syncChoiceButtons();
+                });
+            });
+
+            // Sync + wire up the toggle switches
+            document.querySelectorAll(".setting-toggle").forEach((input) => {
+                const key = input.dataset.setting;
+                input.checked = !!settings[key];
+                input.addEventListener("change", () => {
+                    Object.assign(settings, window.CooksySettings.update({ [key]: input.checked }));
+                });
+            });
+
+            syncChoiceButtons();
+        });
+    </script>
+{% endblock %}

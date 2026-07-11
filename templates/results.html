@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block title %} Search Results {% endblock %}
+
+{% block main %}
+    <div class="container mt-4">
+        <div class="text-start mb-4">
+            <h2 class="mb-1">Here's what you can make</h2>
+            {% if searched_ingredients %}
+                <p class="text-muted mb-0">Based on: {{ searched_ingredients }}</p>
+            {% endif %}
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for recipe in recipes %}
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-media">
+                            <span class="match-ticket">{{ recipe.usedIngredientCount }} matched</span>
+                            <!-- Spoonacular provides standard image URLs -->
+                            <img src="{{ recipe.image }}" class="card-img-top" alt="{{ recipe.title }}">
+                        </div>
+
+                        <div class="card-body d-flex flex-column text-start">
+                            <h5 class="card-title">{{ recipe.title }}</h5>
+                            {% if recipe.missedIngredientCount %}
+                                <p class="missing-note mb-3">Missing {{ recipe.missedIngredientCount }} ingredient{{ "s" if recipe.missedIngredientCount != 1 else "" }}</p>
+                            {% else %}
+                                <p class="missing-note mb-3">You have everything you need! 🎉</p>
+                            {% endif %}
+
+                            <div class="mt-auto d-grid gap-2">
+                                <a href="/recipe/{{ recipe.id }}" class="btn btn-primary w-100">View Recipe</a>
+
+                                <!-- The save button form -->
+                                <form action="/save" method="post">
+                                    <input type="hidden" name="recipe_id" value="{{ recipe.id }}">
+                                    <input type="hidden" name="title" value="{{ recipe.title }}">
+                                    <input type="hidden" name="image_url" value="{{ recipe.image }}">
+                                    <button type="submit" class="btn btn-outline-success w-100">Add to Recipe Box</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12">
+                    <div class="empty-state text-center">
+                        <h3 class="mb-2">No recipes found for those ingredients</h3>
+                        <p class="mb-3">Try fewer or more common ingredients, or check your spelling.</p>
+                        <a href="/" class="btn btn-primary">Back to Dashboard</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

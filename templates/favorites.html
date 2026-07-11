@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block title %} My Recipe Box {% endblock %}
+
+{% block main %}
+    <div class="container mt-4">
+        <div class="text-start mb-4">
+            <h2 class="mb-1">My Recipe Box 📦</h2>
+            <p class="text-muted mb-0">{{ recipes|length }} recipe{{ "s" if recipes|length != 1 else "" }} tucked away</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for recipe in recipes %}
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="{{ recipe.image_url }}" class="card-img-top" alt="{{ recipe.title }}">
+                        <div class="card-body d-flex flex-column text-start">
+                            <h5 class="card-title">{{ recipe.recipe_title }}</h5>
+                            <div class="mt-auto d-grid gap-2">
+                                <a href="/recipe/{{ recipe.recipe_id }}" class="btn btn-primary w-100">View Full Recipe</a>
+                                <form action="/unsave/{{ recipe.id }}" method="post">
+                                    <button type="submit" class="btn btn-outline-danger w-100">Remove</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12">
+                    <div class="empty-state text-center">
+                        <h3 class="mb-2">Your recipe box is empty</h3>
+                        <p class="mb-3">Search your fridge and tap "Add to Recipe Box" on anything that looks tasty.</p>
+                        <a href="/" class="btn btn-primary">Find recipes</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

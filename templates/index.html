@@ -1,0 +1,155 @@
+{% extends "layout.html" %}
+
+{% block title %} Dashboard {% endblock %}
+
+{% block main %}
+    <div class="text-start mb-4">
+        <h2 class="mb-1">
+            {% if username %}
+                Welcome to the kitchen, {{ username }} 🍳
+            {% else %}
+                Welcome to the kitchen 🍳
+            {% endif %}
+        </h2>
+        <p class="text-muted mb-0">Let's see what you can whip up today.</p>
+    </div>
+
+    <div class="row g-3 mb-2">
+        <div class="col-6 col-md-4">
+            <div class="stat-card text-start">
+                <div class="stat-number">{{ favorites_count }}</div>
+                <div class="stat-label">Recipes in Your Box</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4">
+            <div class="stat-card text-start">
+                <div class="stat-number">9</div>
+                <div class="stat-label">Dishes Per Search</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="stat-card text-start">
+                <a href="/favorites" class="stretched-link text-decoration-none stat-label" style="color: var(--cooksy-primary); font-weight: 600;">
+                    Open your recipe box &rarr;
+                </a>
+                <p class="text-muted mb-0 mt-1" style="font-size: 0.85rem;">Every dish you've saved, ready to cook again.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-section text-center">
+        <h1 class="mb-3 fw-bold hero-text display-font">What's in your fridge?</h1>
+        <p class="lead mb-4 hero-text">Toss in your ingredients and we'll dig up something delicious.</p>
+
+        <form action="/" method="get" class="w-75 mx-auto" id="search-form">
+            <label for="ingredients-input" class="visually-hidden">Ingredients you have on hand</label>
+
+            <div class="ingredient-panel mx-auto">
+                <div class="chip-tray" id="chip-tray" aria-live="polite"></div>
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-transparent border-0">🥕</span>
+                    <input autocomplete="off" autofocus class="form-control border-0" id="ingredients-input" placeholder="Type an ingredient and press Enter…" type="text" aria-describedby="ingredient-hint">
+                    <button class="btn btn-primary fw-bold px-4 search-btn" type="submit" id="search-btn">
+                        <span class="btn-label">Find Recipes</span>
+                    </button>
+                </div>
+            </div>
+            <input type="hidden" name="ingredients" id="ingredients-hidden">
+            <p id="ingredient-hint" class="hero-text mt-2 mb-0" style="font-size: 0.85rem; opacity: 0.85;">
+                Press Enter or comma after each ingredient to add it to your list.
+            </p>
+        </form>
+
+        <div class="mt-4 d-flex flex-wrap justify-content-center gap-2">
+            <span class="hero-text me-1" style="font-size: 0.85rem; align-self: center;">Try a combo:</span>
+            <button type="button" class="pantry-chip" data-ingredients="eggs, cheese, spinach">🥚 Eggs, Cheese, Spinach</button>
+            <button type="button" class="pantry-chip" data-ingredients="chicken, rice, garlic">🍗 Chicken, Rice, Garlic</button>
+            <button type="button" class="pantry-chip" data-ingredients="pasta, tomato, basil">🍝 Pasta, Tomato, Basil</button>
+            <button type="button" class="pantry-chip" data-ingredients="beans, corn, avocado">🥑 Beans, Corn, Avocado</button>
+        </div>
+    </div>
+
+    <div class="container mt-5 pt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <p class="text-muted fst-italic lead">
+                    "People who love to eat are always the best people." <br>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const tray = document.getElementById("chip-tray");
+            const input = document.getElementById("ingredients-input");
+            const hidden = document.getElementById("ingredients-hidden");
+            const form = document.getElementById("search-form");
+            let ingredients = [];
+
+            function render() {
+                tray.innerHTML = "";
+                ingredients.forEach((item, index) => {
+                    const chip = document.createElement("span");
+                    chip.className = "ingredient-chip";
+                    chip.textContent = item;
+
+                    const removeBtn = document.createElement("button");
+                    removeBtn.type = "button";
+                    removeBtn.className = "ingredient-chip-remove";
+                    removeBtn.setAttribute("aria-label", "Remove " + item);
+                    removeBtn.textContent = "×";
+                    removeBtn.addEventListener("click", () => {
+                        ingredients.splice(index, 1);
+                        render();
+                    });
+
+                    chip.appendChild(removeBtn);
+                    tray.appendChild(chip);
+                });
+                hidden.value = ingredients.join(", ");
+            }
+
+            function addFromInput() {
+                const value = input.value.trim().replace(/,+$/, "").trim();
+                if (value && !ingredients.some((i) => i.toLowerCase() === value.toLowerCase())) {
+                    ingredients.push(value);
+                    render();
+                }
+                input.value = "";
+            }
+
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === ",") {
+                    e.preventDefault();
+                    addFromInput();
+                } else if (e.key === "Backspace" && input.value === "" && ingredients.length) {
+                    ingredients.pop();
+                    render();
+                }
+            });
+
+            input.addEventListener("blur", addFromInput);
+
+            // Quick pantry-chip shortcuts replace the current list
+            document.querySelectorAll(".pantry-chip").forEach((chip) => {
+                chip.addEventListener("click", () => {
+                    ingredients = chip.dataset.ingredients.split(",").map((s) => s.trim()).filter(Boolean);
+                    render();
+                });
+            });
+
+            form.addEventListener("submit", (e) => {
+                addFromInput();
+                if (ingredients.length === 0) {
+                    e.preventDefault();
+                    input.focus();
+                    return;
+                }
+                const btn = document.getElementById("search-btn");
+                btn.classList.add("btn-loading");
+                btn.querySelector(".btn-label").textContent = "Searching…";
+            });
+        })();
+    </script>
+{% endblock %}

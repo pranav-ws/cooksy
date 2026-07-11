@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+
+{% block title %} {{ recipe.title }} {% endblock %}
+
+{% block main %}
+    <div class="container mt-4 text-start" style="max-width: 900px;">
+        <a href="javascript:history.back()" class="btn btn-sm btn-outline-secondary mb-3">&larr; Back to Search</a>
+
+        <div class="card shadow-sm mb-4">
+            {% if recipe.image %}
+                <img src="{{ recipe.image }}" class="card-img-top" alt="{{ recipe.title }}" style="max-height: 400px; object-fit: cover;">
+            {% endif %}
+            <div class="card-body">
+                <h2 class="card-title mb-3 display-font">{{ recipe.title }}</h2>
+
+                <div class="d-flex flex-wrap gap-3 mb-3 text-muted">
+                    {% if recipe.ready_in_minutes %}
+                        <span>⏱️ {{ recipe.ready_in_minutes }} minutes</span>
+                    {% endif %}
+                    {% if recipe.servings %}
+                        <span>🍽️ {{ recipe.servings }} servings</span>
+                    {% endif %}
+                    {% if recipe.health_score is not none %}
+                        <span>💪 Health score: {{ recipe.health_score }}/100</span>
+                    {% endif %}
+                    {% if recipe.price_per_serving %}
+                        <span>💵 ${{ recipe.price_per_serving }} / serving</span>
+                    {% endif %}
+                </div>
+
+                {% if recipe.badges or recipe.cuisines or recipe.dish_types %}
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        {% for badge in recipe.badges %}
+                            <span class="badge rounded-pill" style="background-color: var(--cooksy-success); color: white;">{{ badge }}</span>
+                        {% endfor %}
+                        {% for cuisine in recipe.cuisines %}
+                            <span class="badge rounded-pill" style="background-color: var(--cooksy-accent); color: var(--cooksy-accent-contrast);">{{ cuisine }}</span>
+                        {% endfor %}
+                        {% for dish_type in recipe.dish_types %}
+                            <span class="badge rounded-pill text-bg-secondary">{{ dish_type }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% if recipe.summary %}
+                    <p class="text-muted mb-3">{{ recipe.summary }}</p>
+                {% endif %}
+
+                {% if not already_saved %}
+                    <form action="/save" method="post" class="mb-2">
+                        <input type="hidden" name="recipe_id" value="{{ recipe.id }}">
+                        <input type="hidden" name="title" value="{{ recipe.title }}">
+                        <input type="hidden" name="image_url" value="{{ recipe.image }}">
+                        <button type="submit" class="btn btn-outline-success">Add to Recipe Box</button>
+                    </form>
+                {% else %}
+                    <span class="badge mb-2" style="background-color: var(--cooksy-success);">Saved to Your Recipe Box</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h4 class="display-font">Ingredients</h4>
+                {% if recipe.ingredients %}
+                    <ul class="list-group">
+                        {% for ingredient in recipe.ingredients %}
+                            <li class="list-group-item">{{ ingredient }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No ingredient details available for this recipe.</p>
+                {% endif %}
+            </div>
+
+            <div class="col-md-8 mb-4">
+                <h4 class="display-font">Instructions</h4>
+                {% if recipe.steps %}
+                    <ol class="list-group list-group-numbered">
+                        {% for step in recipe.steps %}
+                            <li class="list-group-item">{{ step }}</li>
+                        {% endfor %}
+                    </ol>
+                {% else %}
+                    <p class="text-muted">No step-by-step instructions are available for this recipe.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
